@@ -1,0 +1,3 @@
+{"id": "ce044004-b22e-4462-9905-0f59c8f68283", "mensaje": "Hola mundo"}
+{"id": "60af2846-fe02-4aba-a1d2-963d28a89712", "mensaje": "sistemas distribuidos"}
+{"id": "acdd49c9-54af-4d29-878b-3676acf79b37", "mensaje": ""}
