@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Cajero | Simulador de concurrencia</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Cajero, inicio">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Cajero <small>APE 03 · Sistemas Distribuidos</small></span>
+      </a>
+      <span class="service-indicator"><span class="indicator-dot"></span> Servicio local</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Laboratorio de concurrencia</p>
+      <h1 id="page-title">Simulador de cajero</h1>
+      <p class="intro-copy">Compara cómo se comportan tres procesos al operar sobre una cuenta compartida, con y sin mutex.</p>
+    </section>
+
+    <section class="balance-card" aria-labelledby="balance-title">
+      <div>
+        <p class="card-label" id="balance-title">Saldo actual</p>
+        <p class="balance-value" id="balance" aria-live="polite">Cargando…</p>
+        <p class="balance-note" id="balance-note">Consultando la cuenta</p>
+      </div>
+      <button class="refresh-button" id="refresh-button" type="button" aria-label="Actualizar saldo">
+        <span aria-hidden="true">↻</span> Actualizar
+      </button>
+    </section>
+
+    <section class="simulation-section" aria-labelledby="simulation-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Elige una ejecución</p>
+          <h2 id="simulation-title">Simulaciones</h2>
+        </div>
+        <span class="method-hint">Cada ejecución reinicia la cuenta al saldo inicial definido por el backend.</span>
+      </div>
+      <div class="simulation-grid">
+        <article class="simulation-card mutex-card">
+          <div class="simulation-icon" aria-hidden="true">⌑</div>
+          <h3>Con mutex</h3>
+          <p>Los procesos protegen las operaciones sobre el saldo para evitar actualizaciones perdidas.</p>
+          <button class="run-button" type="button" data-mode="con-mutex">Ejecutar con mutex <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="simulation-card race-card">
+          <div class="simulation-icon" aria-hidden="true">↯</div>
+          <h3>Sin mutex</h3>
+          <p>Los procesos operan sin exclusión mutua y permiten observar una posible condición de carrera.</p>
+          <button class="run-button" type="button" data-mode="sin-mutex">Ejecutar sin mutex <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <div class="message" id="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="section-heading results-heading">
+        <div>
+          <p class="eyebrow">Última ejecución</p>
+          <h2 id="results-title">Resultado</h2>
+        </div>
+        <span class="result-badge" id="result-badge"></span>
+      </div>
+      <p class="verification" id="verification"></p>
+      <div class="metrics-grid" id="metrics"></div>
+
+      <div class="detail-grid">
+        <section class="detail-card" aria-labelledby="operations-title">
+          <h3 id="operations-title">Operaciones</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Proceso</th><th>Tipo</th><th>Monto</th><th>Resultado</th><th>Saldo</th></tr></thead>
+              <tbody id="operations-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="detail-card" aria-labelledby="events-title">
+          <h3 id="events-title">Registro de eventos</h3>
+          <ol class="event-list" id="events-list"></ol>
+        </section>
+      </div>
+    </section>
+
+    <footer>APE 03 · Sistemas Distribuidos</footer>
+  </main>
+</body>
+</html>
